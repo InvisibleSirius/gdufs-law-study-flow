@@ -4,7 +4,7 @@
 
 广东外语外贸大学法学院大三专业课复习工具，供同学在自己的电脑上离线使用。由同学整理，非学校或学院官方发布。
 
-**[下载完整复习库 ZIP](https://github.com/InvisibleSirius/gdufs-law-study-flow/releases/download/v1.0.0/gdufs-law-study-flow-v1.0.0.zip)**　·　[安装桌面版 Obsidian](https://obsidian.md/download)　·　[查看六科目录](广外法学期末复习/00-从这里开始.md)
+**[下载完整复习库 ZIP](https://github.com/InvisibleSirius/gdufs-law-study-flow/releases/download/v1.0.1/gdufs-law-study-flow-v1.0.1.zip)**　·　[安装桌面版 Obsidian](https://obsidian.md/download)　·　[查看六科目录](广外法学期末复习/00-从这里开始.md)
 
 [首次安装指南](#第一次打开) · [六科题量](#怎样复习) · [闭卷练习](#闭卷练习) · [分段跟写](#分段跟写) · [法律英语](#法律英语)
 
@@ -14,7 +14,7 @@
 
 | 六科首页 | 分科选题 · 劳动与社会保障法 |
 | --- | --- |
-| ![六科首页与短练入口](docs/images/home.png) | ![劳动与社会保障法复习路径，含闭卷短练和学习单元列表](docs/images/path.png) |
+| ![六科首页与短练入口](docs/images/home.png) | ![国际商法复习路径，含闭卷短练和学习单元列表](docs/images/path.png) |
 
 ### 首答与核对
 

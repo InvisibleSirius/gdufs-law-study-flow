@@ -10516,8 +10516,10 @@ class ReviewView extends ItemView {
     const t = P.today(), c = D.courses.find(x => x.id === before.course);
     const el = this.fresh();
     if (!c) { this.screen = {name: 'home'}; return this.drawHome(); }
-    el.createEl('h2', {text: `${c.name} · 路径`});
-    this.mountTimer(el,c.short);
+    el.addClass('rv-route');
+    const header=el.createDiv({cls:'rv-route-header'});
+    header.createEl('h2',{text:c.name+' · 路径'});
+    this.mountTimer(header,c.short);
     if(!P.pendingFinalCourses?.().some(x=>x.course===c.id))drawQuick(this,el,D,{cid:c.id});
     const pool=c.lessons.map(L=>focusedLesson(c,L)),rank=lessonRank(c,pool);
     const unitLessons = pool.filter(L => L.kind === 'unit' && !L.referenceOnly).sort((a,b)=>rank(a)-rank(b));
@@ -10528,12 +10530,13 @@ class ReviewView extends ItemView {
     if(c.id==='jcf')drawJcfSprint(this,el,D,c,'path');
     if(c.id==='jcf')drawJcfProgress(el,jcfProgress(c,D.states,P,t),'path');
     if(c.id==='jcf')el.createDiv({cls:'rv-muted',text:'按本课程末课先练五项原则、留置与人权保障。往届涉外题仅备查。'});
-    if(c.id==='gjsf')el.createDiv({cls:'rv-muted',text:'两道原题口径待核，放在备查区，不计入默认练习。'});
     if(examPassed(c))el.createDiv({cls:'rv-muted',text:'已到开考时间。保留查阅和自主练习，退出默认推荐。'});
     const mixed=pool.filter(L=>L.omitted?.length);
     if(mixed.length){
-      const details=el.createEl('details',{cls:'rv-draft-list'});
-      details.createEl('summary',{text:'混合题组中的备查题 · '+mixed.reduce((n,L)=>n+L.omitted.length,0)+' 题'});
+      const details=el.createEl('details',{cls:'rv-route-ref'});
+      const count=mixed.reduce((n,L)=>n+L.omitted.length,0);
+      details.createEl('summary',{text:'备查题 '+count+' 道 · 不计入默认练习'});
+      if(c.id==='gjsf')details.createDiv({cls:'rv-muted',text:'原题口径待核，仅供查阅。'});
       for(const L of mixed) {
         const block=details.createDiv();
         block.createDiv({cls:'rv-muted',text:L.title+' · '+L.omitted.length+' 题'});
@@ -10547,15 +10550,21 @@ class ReviewView extends ItemView {
       ? (c.mode === 'prog' ? '默认按「导读 → 半默填空 → 闭卷自测」三阶渐进；熟组按 T 可直接闭卷考。'
         : '长题组按 G 可用「导读 → 半默填空 → 闭卷自测」三阶渐进学习。')
       : '';
-    el.createEl('p', {cls: 'rv-muted', text: '○ 没学　◐ 学了一部分　● 学过（写下次到期日）　! 到期。顺序是推荐，不上锁。' + (modeHint ? ' ' + modeHint : '')});
-    const canMix = P.canInterleave(c) && !examPassed(c);
-    if (canMix) {
-      const mixBar = el.createDiv({cls: 'rv-interleave-bar'});
-      const mb = mixBar.createEl('button', {cls: 'rv-interleave-btn', text: '🔀 交错混练（跨模块易混打乱 · I）'});
-      mb.onclick = () => this.startInterleave(c.id);
-      mixBar.createEl('button',{text:'错漏回顾'}).onclick=()=>this.openMistakes(c.id);
+    const tools=el.createDiv({cls:'rv-route-tools'});
+    tools.createEl('h3',{text:'学习路径'});
+    const canMix=P.canInterleave(c)&&!examPassed(c);
+    if(!examPassed(c)){
+      const actions=tools.createDiv({cls:'rv-route-actions'});
+      if(canMix){
+        const mix=actions.createEl('button',{cls:'rv-interleave-btn',text:'交错混练',attr:{title:'跨模块打乱易混题（I）','aria-keyshortcuts':'I'}});
+        mix.onclick=()=>this.startInterleave(c.id);
+      }
+      actions.createEl('button',{text:'错漏回顾'}).onclick=()=>this.openMistakes(c.id);
     }
-    else if(!examPassed(c))el.createDiv({cls:'rv-actions'}).createEl('button',{text:'错漏回顾'}).onclick=()=>this.openMistakes(c.id);
+    const legend=el.createDiv({cls:'rv-route-legend'});
+    for(const text of ['○ 未学','◐ 进行中','● 已学','! 到期'])legend.createSpan({text});
+    legend.createSpan({text:'可按任意顺序学习'});
+    if(modeHint)el.createDiv({cls:'rv-muted rv-route-hint',text:modeHint});
     const orderGroups = list => c.firstTokens && c.firstTokens.length
       ? list.map((L, idx) => ({L, idx, pri: c.firstTokens.findIndex(tok => matchGroupToken(L.title, tok))}))
           .sort((a, b) => (a.pri >= 0 ? a.pri : 1000 + a.idx) - (b.pri >= 0 ? b.pri : 1000 + b.idx))
@@ -10563,23 +10572,28 @@ class ReviewView extends ItemView {
     const renderNode = (container, L) => {
       const s = lessonState(L, D.states, t), read = L.kind !== 'unit' ? 0 : L.readDone && !P.readOf(L).size ? L.sections : P.readOf(L).size;
       const prepN = L.kind === 'group' ? L.items.filter(it => !D.states.has(it.id) && P.prepOf(it.id) > 0).length : 0;
-      const icon = s.due ? '!' : s.learned ? '●' : s.have || read || prepN ? '◐' : '○';
+      const icon = s.learned ? '●' : s.have || read || prepN ? '◐' : '○';
       const row = container.createDiv({cls: 'rv-node' + (s.due ? ' rv-due' : s.learned ? ' rv-done' : '')});
       row.createSpan({cls: 'rv-icon', text: icon});
-      row.createSpan({cls: 'rv-ntitle', text: (L.referenceOnly?'考外备查 · ':'')+L.title});
+      const unit=L.kind==='unit' && !L.referenceOnly && /^([0-9]+)\s+(.+)$/.exec(L.title);
+      const copy=row.createDiv({cls:'rv-route-copy'});
+      const heading=copy.createDiv({cls:'rv-ntitle'});
+      if(unit)heading.createSpan({cls:'rv-route-number',text:unit[1]});
+      heading.createSpan({text:(L.referenceOnly?'考外备查 · ':'')+(unit?unit[2]:L.title)});
       const bits = [];
       if (L.kind === 'unit') {
         const hidden=L.omitSections||[];
         const recorded=L.readDone&&!P.readOf(L).size ? L.sections-hidden.length : [...P.readOf(L)].filter(i=>!hidden.includes(i)).length;
-        bits.push(`读 ${recorded}/${L.sections-hidden.length}`);
+        bits.push(`阅读 ${recorded}/${L.sections-hidden.length}`);
       }
       else if (prepN) bits.push(`过渡 ${prepN}/${L.items.length - s.have}`);
-      bits.push(`题 ${s.have}/${L.items.length}`);
+      bits.push(`练习 ${s.have}/${L.items.length}`);
       if (!L.referenceOnly && !examPassed(c)){
-        if (s.due) bits.push(`到期 ${s.due}`); else if (s.learned) bits.push(`下次 ${md(s.next)}`);
+        if (s.due) row.createSpan({cls:'rv-route-due',text:'! '+s.due+' 题到期'}); else if (s.learned) bits.push(`下次 ${md(s.next)}`);
       }
       bits.push(`约 ${L.minutes} 分钟`);
-      row.createSpan({cls: 'rv-muted', text: bits.join(' · ')});
+      const meta=copy.createDiv({cls:'rv-route-meta'});
+      for(const bit of bits)meta.createSpan({text:bit});
       row.onclick = () => this.startLesson(c.id, L.key);
       bindA11y(row, 'button', () => this.startLesson(c.id, L.key));
       return {row, L, s};
@@ -10590,7 +10604,7 @@ class ReviewView extends ItemView {
     if (c.unitCount > 0) {
       let lastHead = '';
       for (const L of unitLessons) {
-        const head = [L.part, L.chapter].filter(Boolean).join(' · ');
+        const head = [...new Set([L.part,L.chapter].map(x=>String(x||'').trim()).filter(Boolean))].join(' · ');
         if (head && head !== lastHead) { box.createDiv({cls: 'rv-phead', text: head}); lastHead = head; }
         unitNodes.push(renderNode(box, L));
       }
@@ -10617,6 +10631,17 @@ class ReviewView extends ItemView {
         const head = pri >= 0 ? '★ 优先复习（按设置表顺序）' : L.file;
         if (head && head !== lastHead) { box.createDiv({cls: 'rv-phead', text: head}); lastHead = head; }
         unitNodes.push(renderNode(box, L));
+      }
+    }
+    // 保持原推荐顺序、点击回调和键盘索引，只按已有标题分组。
+    for(const list of el.querySelectorAll('.rv-path')){
+      let section;
+      for(const child of Array.from(list.children)){
+        if(!child.matches('.rv-phead,.rv-node'))continue;
+        if(!section||child.matches('.rv-phead')){
+          section=list.createDiv({cls:'rv-route-chapter'});
+        }
+        section.append(child);
       }
     }
     const nodes = unitNodes;

@@ -1197,3 +1197,71 @@ body .rv-view .rv-page .rv-body :is(.rv-first-actions,.rv-practice-actions) {
 @media (forced-colors:active) {
   .rv-view .rv-page :focus-visible {outline:2px solid Highlight!important}
 }
+
+/* 分科路径：短练只显示预览，单元名与进度分行。 */
+.rv-view .rv-page.rv-route {max-width:900px;padding:18px clamp(12px,3cqi,28px) 60px;line-height:1.5}
+.rv-route :is(.rv-route-header,.rv-route-tools,.rv-route-actions,.rv-route-legend,.rv-route-meta) {
+  display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;
+}
+.rv-route :is(.rv-route-header,.rv-route-tools) {justify-content:space-between}
+.rv-route .rv-route-header {margin-bottom:14px}
+.rv-view .rv-route .rv-route-header h2 {margin:0;font-size:1.4em;line-height:1.35}
+.rv-view .rv-route .rv-route-header .rv-clock {background:none;border:none;box-shadow:none;padding:0;margin:0;gap:6px 10px;min-width:0}
+.rv-route .rv-route-header .rv-clock-name {font-size:12px}
+.rv-route .rv-route-header .rv-clock-actions {margin:0}
+.rv-view .rv-route :is(.rv-route-header,.rv-route-tools) button:not(.mod-cta) {
+  background:var(--rv-sheet);border:1px solid var(--rv-rule);font-weight:500;
+  padding:6px 12px;min-height:34px;font-size:13px;color:var(--rv-pen);
+}
+.rv-view .rv-route>.rv-round-start {margin:0 0 12px;padding:14px 18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;align-items:center}
+.rv-route .rv-round-cover {min-width:0;justify-content:flex-start;gap:14px}
+.rv-route .rv-round-cover>div {display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 12px}
+.rv-route .rv-round-cover svg {order:-1;width:52px;flex:0 0 52px}
+.rv-view .rv-route .rv-round-overline {width:100%;font-size:12px;color:var(--rv-focus);letter-spacing:0}
+.rv-view .rv-route .rv-round-cover h3 {margin:0;font-size:17px}
+.rv-route .rv-round-meta {font-size:13px}
+.rv-view .rv-route>.rv-round-start>.rv-actions {grid-column:2;grid-row:1;margin:0;gap:8px}
+.rv-view .rv-route>.rv-round-start>.rv-actions button {flex:none;padding:7px 15px;font-size:14px;min-height:37px}
+.rv-view .rv-route>.rv-round-start>.rv-quick-question {
+  grid-column:1/-1;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;
+  overflow:hidden;margin:0;padding:9px 0 0;border-top:1px solid var(--rv-rule);font-size:14px;line-height:1.65;
+}
+.rv-route>.rv-muted,.rv-route .rv-route-ref {color:var(--rv-note);font-size:13px;line-height:1.65;margin-block:10px}
+.rv-route .rv-route-ref {background:var(--rv-sheet);border:1px solid var(--rv-rule);border-radius:11px}
+.rv-route .rv-route-ref summary {display:flex;justify-content:space-between;align-items:center;cursor:pointer;padding:9px 15px;list-style:none}
+.rv-route .rv-route-ref summary::after {content:'';width:7px;height:7px;transform:rotate(45deg);border-top:1.5px solid;border-right:1.5px solid;margin-right:3px}
+.rv-route .rv-route-ref[open] summary::after {transform:rotate(135deg)}
+.rv-route .rv-route-ref>div {padding:0 15px 10px}
+.rv-route .rv-route-tools {margin-top:22px}
+.rv-view .rv-route .rv-route-tools h3 {font-size:18px;margin:0}
+.rv-route .rv-route-actions {gap:8px}
+.rv-route .rv-route-legend {font-size:12px;color:var(--rv-note);margin-block:6px 13px;gap:4px 15px}
+.rv-route .rv-route-legend span:last-child {margin-left:auto}
+.rv-route .rv-path {gap:14px}
+.rv-route .rv-route-chapter {padding:6px 10px;background:var(--rv-sheet);border:1px solid var(--rv-rule);border-radius:14px}
+.rv-route .rv-route-chapter .rv-phead {font-size:15px;margin:0;padding:8px 10px 10px;color:var(--rv-pen);font-weight:600}
+.rv-view .rv-route .rv-route-chapter .rv-node {
+  display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:3px 10px;align-items:center;
+  padding:9px 10px;min-height:58px;border-radius:0;border-top:1px solid var(--rv-rule);scroll-margin-block:16px;
+}
+.rv-view .rv-route .rv-route-chapter .rv-node:first-child {border-top-color:transparent}
+.rv-view .rv-route .rv-route-chapter .rv-node.rv-sel {background:var(--rv-mark);outline:none;border-radius:9px;border-top-color:transparent}
+.rv-view .rv-route .rv-route-chapter .rv-sel+.rv-node {border-top-color:transparent}
+.rv-view .rv-route .rv-route-chapter .rv-node:focus-visible {outline:2px solid var(--rv-focus);outline-offset:-2px;border-radius:9px}
+.rv-route .rv-route-copy {min-width:0}
+.rv-route .rv-route-copy .rv-ntitle {display:flex;gap:10px;font-size:14px;font-weight:500;line-height:1.45;white-space:normal;overflow-wrap:anywhere}
+.rv-route .rv-route-number {color:var(--rv-note);min-width:2ch;font-variant-numeric:tabular-nums}
+.rv-route .rv-route-meta {font-size:12px;line-height:1.45;color:var(--rv-note);margin-top:3px;font-variant-numeric:tabular-nums;gap:2px 14px}
+.rv-route .rv-route-copy:has(.rv-route-number) .rv-route-meta {padding-left:26px}
+.rv-route .rv-route-due {font-size:12px;font-weight:600;color:var(--rv-retry);background:color-mix(in srgb,var(--rv-retry) 10%,var(--rv-sheet));padding:3px 8px;border-radius:6px}
+@container rv-window (max-width:660px) {
+  .rv-view .rv-route>.rv-round-start {display:flex;flex-direction:column;align-items:stretch;gap:9px;padding:13px}
+  .rv-view .rv-route>.rv-round-start>.rv-actions button {flex:auto;min-height:40px}
+  .rv-route .rv-round-cover svg {flex-basis:42px;width:42px}
+  .rv-route .rv-route-legend span:last-child {display:none}
+  .rv-route .rv-route-chapter {padding:4px 6px}
+  .rv-view .rv-route .rv-route-chapter .rv-node {padding:10px 6px;grid-template-columns:16px minmax(0,1fr);gap:4px 7px}
+  .rv-route .rv-route-due {grid-column:2;justify-self:start}
+  .rv-route .rv-route-meta {column-gap:9px}
+  .rv-route .rv-route-header .rv-clock-actions {max-width:100%}
+}
