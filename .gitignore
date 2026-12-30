@@ -1,0 +1,12 @@
+.DS_Store
+**/workspace*.json
+**/data.json
+**/.trash/
+**/.obsidian/*.json
+!**/.obsidian/community-plugins.json
+**/作答记录/
+**/主观题批改/
+**/练习记录/
+*.jsonl
+*.log
+*.zip
