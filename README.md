@@ -1,100 +1,64 @@
 # 广外法学期末复习 · Study Flow
 
-[![广外法学期末复习 · Study Flow，点击放大六科首页](docs/images/cover.png)](docs/images/home.png)
+![广外法学期末复习 · Study Flow](docs/images/cover.png)
 
 广东外语外贸大学法学院大三专业课复习工具，供同学在自己的电脑上离线使用。由同学整理，非学校或学院官方发布。
 
 **[下载完整复习库 ZIP](https://github.com/InvisibleSirius/gdufs-law-study-flow/releases/download/v1.0.0/gdufs-law-study-flow-v1.0.0.zip)**　·　[安装桌面版 Obsidian](https://obsidian.md/download)　·　[查看六科目录](广外法学期末复习/00-从这里开始.md)
 
-[首次安装指南](#第一次打开)　·　[六科题量](#怎样复习)
+[首次安装指南](#第一次打开) · [六科题量](#怎样复习) · [闭卷练习](#闭卷练习) · [分段跟写](#分段跟写) · [法律英语](#法律英语)
 
-## 一道题怎么练
+## 闭卷练习
 
-先写出能想起来的内容，再把首答和参考要点逐条对照。下图中，左侧保留首答，右侧可以标记「已答到」或「漏了或不确定」。
+从首页开始一轮短练，或按课程和章节选题。点击任意截图可放大查看。下图使用公开版模拟作答，下载后六科进度均为空。
+
+| 六科首页 | 分科选题 · 劳动与社会保障法 |
+| --- | --- |
+| ![六科首页与短练入口](docs/images/home.png) | ![劳动与社会保障法复习路径，含闭卷短练和学习单元列表](docs/images/path.png) |
+
+### 首答与核对
+
+先合上资料，写出能想起来的结论和理由。核对时，左边保留首答，右边逐条显示参考要点。只标记自己在看答案前写到的内容。
 
 ![监察法逐点核对，左侧保留原答，右侧显示第一个要点](docs/images/check.png)
 
-本页画面来自公开版的离线演示，使用模拟作答。下载后六科进度均为空。
+| 闭卷首答 · 先写一句 | 本轮小结 · 看漏了哪几点 |
+| --- | --- |
+| ![首答输入框与提示入口](docs/images/answer.png) | ![本轮小结，模拟首答命中四个要点中的一个](docs/images/summary.png) |
 
-<details>
-<summary><b>分科选题</b> · 以劳动与社会保障法为例</summary>
+### 漏点补练与复测
 
-想快速练习，可以从推荐题开始。想按章节复习，可以在下方按单元选择，顺序不锁定。
+这次只补漏掉的要点。隔天打开「错漏回顾」，按推荐顺序复测，或单独挑一道题。
 
-![劳动与社会保障法复习路径，含闭卷短练和学习单元列表](docs/images/path.png)
+| 合上答案，复述漏点 | 错漏回顾，选择待复测题 |
+| --- | --- |
+| ![监察法漏点补练，合书复述后再核对](docs/images/gap.png) | ![监察法错漏回顾中的待复测清单和单练入口](docs/images/mistakes.png) |
 
-</details>
+## 分段跟写
 
-<details>
-<summary><b>闭卷首答与本轮小结</b> · 查看一道题的前后对照</summary>
-
-先写一句结论。想不起来时，可以看线索或进入跟写。
-
-![首答输入框与提示入口](docs/images/answer.png)
-
-小结会区分首答和补写，列出待补要点与下一次复测时间。
-
-![本轮小结，模拟首答命中四个要点中的一个](docs/images/summary.png)
-
-</details>
-
-<details>
-<summary><b>漏点补练与错漏回顾</b> · 刚才没写到的部分，怎么再练一次？</summary>
-
-核对后，选「只练漏点」，合上答案，把漏掉的条件、依据或结论说完整。
-
-![监察法漏点补练，合书复述后再核对](docs/images/gap.png)
-
-下一次从「错漏回顾」进入，可以按推荐顺序复测，也能单独挑一道题。
-
-![监察法错漏回顾中的待复测清单和单练入口](docs/images/mistakes.png)
-
-</details>
-
-<details>
-<summary><b>分段跟写</b> · 从对照范文到独立作答</summary>
-
-**1 · 理解**　左边读范文，右边用自己的话写一遍。
+**1 · 理解**　先读左侧范文，再在右侧用自己的话写一遍。
 
 ![分段跟写，范文和练习稿并排显示，顶部可选理解、仿写、辅助回忆、提纲复述和独立作答](docs/images/follow.png)
 
-</details>
+接下来逐步撤掉提示，直到只看题目就能独立作答。以下四步展示深色模式。
 
-<details>
-<summary><b>跟写的后四步</b> · 深色模式演示</summary>
+| 2 · 仿写一句 | 3 · 回忆关键词 |
+| --- | --- |
+| ![逐句仿写的阅读阶段](docs/images/imitate.png) | ![对照编号空格回想关键词](docs/images/assist.png) |
 
-**2 · 仿写**　每次只读一句，遮住后凭记忆写出来。
+| 4 · 按提纲复述 | 5 · 独立完成整题 |
+| --- | --- |
+| ![根据提纲复述一段](docs/images/outline.png) | ![独立作答的整题闭卷页面](docs/images/independent.png) |
 
-![逐句仿写的阅读阶段](docs/images/imitate.png)
+## 法律英语
 
-**3 · 辅助回忆**　先自己补出关键词，卡住时可以打开词库。
-
-![对照编号空格回想关键词](docs/images/assist.png)
-
-**4 · 提纲复述**　只保留段落标题，自己组织理由。
-
-![根据提纲复述一段](docs/images/outline.png)
-
-**5 · 独立作答**　回到完整题目，脱离范文写出答案。
-
-![独立作答的整题闭卷页面](docs/images/independent.png)
-
-</details>
-
-<details>
-<summary><b>法律英语</b> · 按可用时间开始短练</summary>
+根据可用时间选择一轮短练，也可以单独练习拼写、名词解释和 UCC 案例。
 
 ![法律英语首页，可选练习时长并查看词汇、名词解释和案例进度](docs/images/english.png)
 
-**词汇拼写**　输入英文后核对拼写和用法，再标记这次回忆的难度。
-
-![合同效力的英文拼写反馈及三档自评](docs/images/word.png)
-
-**UCC 案例分析**　读英文案情，按 Facts、Legal Issue、Reasoning、Decision 组织答案。
-
-![以旧锯换新电钻的 UCC 案例练习](docs/images/case.png)
-
-</details>
+| 核对拼写与用法 | 用英文分析 UCC 案例 |
+| --- | --- |
+| ![合同效力的英文拼写反馈及三档自评](docs/images/word.png) | ![以旧锯换新电钻的 UCC 案例练习](docs/images/case.png) |
 
 ## 第一次打开
 
