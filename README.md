@@ -1,8 +1,47 @@
 # 广外法学期末复习 · Study Flow
 
+[![广外法学期末复习 · Study Flow，点击放大六科首页](docs/images/cover.png)](docs/images/home.png)
+
 广东外语外贸大学法学院大三专业课复习工具，供同学在自己的电脑上离线使用。由同学整理，非学校或学院官方发布。
 
 **[下载完整复习库 ZIP](https://github.com/InvisibleSirius/gdufs-law-study-flow/releases/download/v1.0.0/gdufs-law-study-flow-v1.0.0.zip)**　·　[安装桌面版 Obsidian](https://obsidian.md/download)　·　[查看六科目录](广外法学期末复习/00-从这里开始.md)
+
+[首次安装指南](#第一次打开)　·　[六科题量](#怎样复习)
+
+## 一道题怎么练
+
+先写出能想起来的内容，再把首答和参考要点逐条对照。下图中，左侧保留首答，右侧可以标记「已答到」或「漏了或不确定」。
+
+![监察法逐点核对，左侧保留原答，右侧显示第一个要点](docs/images/check.png)
+
+本页画面来自公开版的离线演示，使用模拟作答。下载后六科进度均为空。
+
+<details>
+<summary><b>闭卷首答与本轮小结</b> · 查看一道题的前后对照</summary>
+
+先写一句结论。想不起来时，可以看线索或进入跟写。
+
+![首答输入框与提示入口](docs/images/answer.png)
+
+小结会区分首答和补写，列出待补要点与下一次复测时间。
+
+![本轮小结，模拟首答命中四个要点中的一个](docs/images/summary.png)
+
+</details>
+
+<details>
+<summary><b>分段跟写</b> · 从对照范文到独立作答</summary>
+
+![分段跟写，范文和练习稿并排显示，顶部可选理解、仿写、辅助回忆、提纲复述和独立作答](docs/images/follow.png)
+
+</details>
+
+<details>
+<summary><b>法律英语</b> · 按可用时间开始短练</summary>
+
+![法律英语首页，可选练习时长并查看词汇、名词解释和案例进度](docs/images/english.png)
+
+</details>
 
 ## 第一次打开
 
