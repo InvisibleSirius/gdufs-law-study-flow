@@ -17,6 +17,15 @@
 本页画面来自公开版的离线演示，使用模拟作答。下载后六科进度均为空。
 
 <details>
+<summary><b>分科选题</b> · 以劳动与社会保障法为例</summary>
+
+想快速练习，可以从推荐题开始。想按章节复习，可以在下方按单元选择，顺序不锁定。
+
+![劳动与社会保障法复习路径，含闭卷短练和学习单元列表](docs/images/path.png)
+
+</details>
+
+<details>
 <summary><b>闭卷首答与本轮小结</b> · 查看一道题的前后对照</summary>
 
 先写一句结论。想不起来时，可以看线索或进入跟写。
@@ -30,9 +39,45 @@
 </details>
 
 <details>
+<summary><b>漏点补练与错漏回顾</b> · 刚才没写到的部分，怎么再练一次？</summary>
+
+核对后，选「只练漏点」，合上答案，把漏掉的条件、依据或结论说完整。
+
+![监察法漏点补练，合书复述后再核对](docs/images/gap.png)
+
+下一次从「错漏回顾」进入，可以按推荐顺序复测，也能单独挑一道题。
+
+![监察法错漏回顾中的待复测清单和单练入口](docs/images/mistakes.png)
+
+</details>
+
+<details>
 <summary><b>分段跟写</b> · 从对照范文到独立作答</summary>
 
+**1 · 理解**　左边读范文，右边用自己的话写一遍。
+
 ![分段跟写，范文和练习稿并排显示，顶部可选理解、仿写、辅助回忆、提纲复述和独立作答](docs/images/follow.png)
+
+</details>
+
+<details>
+<summary><b>跟写的后四步</b> · 深色模式演示</summary>
+
+**2 · 仿写**　每次只读一句，遮住后凭记忆写出来。
+
+![逐句仿写的阅读阶段](docs/images/imitate.png)
+
+**3 · 辅助回忆**　先自己补出关键词，卡住时可以打开词库。
+
+![对照编号空格回想关键词](docs/images/assist.png)
+
+**4 · 提纲复述**　只保留段落标题，自己组织理由。
+
+![根据提纲复述一段](docs/images/outline.png)
+
+**5 · 独立作答**　回到完整题目，脱离范文写出答案。
+
+![独立作答的整题闭卷页面](docs/images/independent.png)
 
 </details>
 
@@ -40,6 +85,14 @@
 <summary><b>法律英语</b> · 按可用时间开始短练</summary>
 
 ![法律英语首页，可选练习时长并查看词汇、名词解释和案例进度](docs/images/english.png)
+
+**词汇拼写**　输入英文后核对拼写和用法，再标记这次回忆的难度。
+
+![合同效力的英文拼写反馈及三档自评](docs/images/word.png)
+
+**UCC 案例分析**　读英文案情，按 Facts、Legal Issue、Reasoning、Decision 组织答案。
+
+![以旧锯换新电钻的 UCC 案例练习](docs/images/case.png)
 
 </details>
 
