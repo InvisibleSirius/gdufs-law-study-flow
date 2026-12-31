@@ -4,9 +4,22 @@
 
 广东外语外贸大学法学院大三专业课复习工具，供同学在自己的电脑上离线使用。由同学整理，非学校或学院官方发布。
 
-**[下载完整复习库 ZIP](https://github.com/InvisibleSirius/gdufs-law-study-flow/releases/download/v1.0.1/gdufs-law-study-flow-v1.0.1.zip)**　·　[安装桌面版 Obsidian](https://obsidian.md/download)　·　[查看六科目录](广外法学期末复习/00-从这里开始.md)
+**[下载完整复习库 ZIP](https://github.com/InvisibleSirius/gdufs-law-study-flow/releases/download/v1.0.2/gdufs-law-study-flow-v1.0.2.zip)**　·　[安装桌面版 Obsidian](https://obsidian.md/download)　·　[查看六科目录](广外法学期末复习/00-从这里开始.md)
 
 [首次安装指南](#第一次打开) · [六科题量](#怎样复习) · [闭卷练习](#闭卷练习) · [分段跟写](#分段跟写) · [法律英语](#法律英语)
+
+## v1.0.2 · 怎么做错漏重练
+
+- **选项辨析**　每次显示一个待判断的选项。按 1 应选、2 不应选、K 查看解析。看完理由再按 Enter 继续。
+- **错空重练**　只补原句中的高亮空。空号沿用原题，「本轮」显示这次要补几处。〔略〕不用填。
+- **逐点口述**　先用自己的话说，再按 K 核对参考要点。选词题按 Enter 展开选项后再选。
+- **法律英语**　词汇单选点选后立即核对，案例多选可以先取消，再核对。拼句和独立输入各有提示。
+
+| 选项辨析 | 错空重练 | 逐点口述 |
+| --- | --- | --- |
+| ![判断一条完整选项](docs/images/choice-retry.png) | ![原题第 2 空，本轮只补 1 空](docs/images/cloze-retry.png) | ![口述后查看参考要点](docs/images/recall-retry.png) |
+
+已有公开版的同学可以先备份自己的库，保存当前练习后关闭库。只替换 `.obsidian/plugins/finals-study/` 下的 `main.js`、`styles.css` 和 `manifest.json`，然后重新打开。请保留原有笔记、作答记录和个人配置。
 
 ## 闭卷练习
 

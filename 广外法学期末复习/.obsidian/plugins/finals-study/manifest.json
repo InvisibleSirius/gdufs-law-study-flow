@@ -1,7 +1,7 @@
 {
   "id": "finals-study",
   "name": "六科期末复习",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "minAppVersion": "1.9.0",
   "isDesktopOnly": true,
   "description": "广外法学期末复习 · Study Flow。六科题库、闭卷短练、分步跟写与复测。",

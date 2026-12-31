@@ -1265,3 +1265,193 @@ body .rv-view .rv-page .rv-body :is(.rv-first-actions,.rv-practice-actions) {
   .rv-route .rv-route-meta {column-gap:9px}
   .rv-route .rv-route-header .rv-clock-actions {max-width:100%}
 }
+
+/* 章节练习。只给普通题目页加玻璃顶栏、分层选项与填空状态。 */
+.rv-view > .rv-page:not(.rv-mini):has(> .rv-body :is(.rv-scloze-card,.rv-options,.rv-q)) {
+  --quiz-face:color-mix(in srgb,var(--rv-sheet) 95%,var(--rv-focus));
+  --quiz-edge:color-mix(in srgb,var(--rv-rule) 83%,var(--rv-focus));
+  --quiz-shine:inset 0 1px 0 #ffffff24,0 4px 14px #10152509;
+  max-width:850px;padding-top:14px;
+  & > .rv-top {
+    margin:0 0 14px;padding:14px 18px;top:6px;border-radius:21px;
+    background:color-mix(in srgb,var(--rv-sheet) 88%,transparent);
+    backdrop-filter:blur(16px) saturate(120%);border:1px solid var(--quiz-edge);
+    box-shadow:var(--quiz-shine);display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;
+  }
+  & .rv-top-row {width:100%;margin:0}
+  & .rv-title {color:var(--rv-pen);font-weight:650;font-size:15px}
+  & .rv-prog {width:100%;height:10px;background:var(--rv-rule);box-shadow:inset 0 1px 2px #0002}
+  & .rv-prog-in {background:linear-gradient(#aca2ff,#7868ea);box-shadow:inset 0 2px 1px #fff4}
+  & .rv-top .rv-clock {background:none;border:none;box-shadow:none;flex:1 1 auto;gap:9px;padding:0;margin:0;justify-content:flex-start}
+  & .rv-clock-actions {margin:0;gap:7px}
+  & .rv-clock-name,& .rv-active-clock {font-size:12px;margin:0;gap:9px;align-items:center}
+  & :is(.rv-clock,.rv-active-clock,.rv-scloze-panel) button:not(.mod-cta) {
+    border-radius:999px!important;min-height:32px;padding:5px 12px;font-size:13px;
+    border:1px solid var(--quiz-edge);background:var(--quiz-face);color:var(--rv-pen);
+    box-shadow:inset 0 1px 0 #ffffff17,0 2px 0 var(--rv-rule)!important;
+  }
+  & :is(.rv-clock,.rv-active-clock,.rv-scloze-panel) button:not(.mod-cta):hover {background:var(--rv-mark);border-color:var(--rv-focus)}
+  & .rv-undo {font-size:13px;margin:0 0 12px}
+  & .rv-body>.rv-muted {font-size:13px;margin:0 0 7px}
+  & .rv-scloze-card {background:var(--quiz-face);border:1px solid var(--quiz-edge);border-radius:20px;padding:17px 21px;box-shadow:var(--quiz-shine);margin:0 0 18px}
+  & .rv-scloze-prompt {font-size:1.04em;line-height:1.95;font-weight:450}
+  & .rv-scloze-prompt p:last-child {margin-bottom:0}
+  & .rv-slot {border-radius:11px;line-height:1.7;padding:1px 9px;font-size:.93em;max-width:100%}
+  & .rv-slot-cur {background:var(--rv-primary);color:white;border:1px solid #a79bff;box-shadow:inset 0 1px 0 #fff3,0 3px 0 #41398e}
+  & .rv-slot-todo {border:1px dashed var(--rv-note);background:var(--rv-inset)}
+  & .rv-scloze-panel {padding:0;margin:16px 0;background:none;border:none;box-shadow:none}
+  & .rv-cloze-ask {font-size:14px;line-height:1.65;color:var(--rv-note);margin:0 0 11px}
+  & .rv-options {gap:12px;margin:0 0 19px}
+  & .rv-option:not(.rv-option-locked) {
+    border-radius:16px;min-height:52px;padding:10px 15px;gap:13px;align-items:center;
+    grid-template-columns:30px minmax(0,1fr);font-size:16px;line-height:1.55;
+    box-shadow:0 3px 0 var(--quiz-edge),inset 0 1px 0 #ffffff12;
+  }
+  & .rv-option:not(.rv-option-locked,.rv-on,.rv-disabled,.rv-right,.rv-wrong) {background:var(--rv-sheet);border:1px solid var(--quiz-edge)}
+  & .rv-option:not(.rv-option-locked)>kbd {
+    display:grid;place-items:center;margin:0;padding:0;width:30px;height:30px;
+    border-radius:10px;background:var(--rv-mark);border:1px solid var(--quiz-edge);
+    font:650 14px var(--font-interface);color:var(--rv-focus);box-shadow:none;
+  }
+  & .rv-option:not(.rv-option-locked,.rv-disabled,.rv-right,.rv-wrong):is(:hover,:focus-visible,.rv-on) {
+    border-color:var(--rv-focus);background:var(--rv-mark);box-shadow:0 3px 0 var(--rv-focus)
+  }
+  & .rv-option:not(.rv-option-locked,.rv-disabled):is(:hover,:focus-visible,.rv-on)>kbd {background:var(--rv-primary);color:white}
+  & .rv-option:not(.rv-option-locked,.rv-disabled):active {transform:translateY(3px);box-shadow:none}
+  & .rv-scloze-panel .rv-actions {gap:10px;margin:0;flex-wrap:wrap}
+  & .rv-scloze-panel .rv-actions button:first-child {color:var(--rv-focus);background:var(--rv-mark)}
+  & .rv-keys {margin-top:20px;font-size:12px}
+  @container rv-window (max-width:670px) {
+    & > .rv-top {position:static;padding:12px;gap:8px}
+    & .rv-title {font-size:14px}
+    & .rv-top .rv-clock {flex-wrap:wrap}
+    & .rv-clock-name {display:none}
+    & .rv-scloze-card {padding:13px 14px}
+    & .rv-option:not(.rv-option-locked) {padding:10px;gap:10px;font-size:15px}
+  }
+  @media (prefers-reduced-transparency:reduce) {
+    & > .rv-top {background:var(--rv-sheet);backdrop-filter:none}
+  }
+}
+
+/* 期末阅读排版。以 Obsidian 的正文字号为基准，避免嵌套 em 逐层缩小。 */
+.rv-view {
+  --rv-body-size:max(15px,var(--font-text-size,16px));
+  --rv-reading:calc(var(--rv-body-size) * 1.0625);
+  --rv-caption:max(13px,calc(var(--rv-body-size) * .8125));
+  --rv-label:max(14px,calc(var(--rv-body-size) * .875));
+  --rv-unit:max(15px,calc(var(--rv-body-size) * .9375));
+  --rv-section:calc(var(--rv-body-size) * 1.125);
+  --rv-heading:calc(var(--rv-body-size) * 1.5);
+  --rv-leading:1.78;
+  --rv-ui:var(--font-interface,system-ui),"PingFang SC","Hiragino Sans GB",sans-serif;
+}
+.rv-view > .rv-page {
+  font-family:var(--rv-ui);font-size:var(--rv-body-size);line-height:1.6;
+  letter-spacing:normal;line-break:strict;word-break:normal;
+  & :is(h2,h3,h4,.rv-fw-title,.rv-gap-title) {
+    line-height:1.38;letter-spacing:normal;text-wrap:balance;font-weight:600;
+  }
+  & :is(.rv-head h2,.rv-body>h2),& > h2,&.rv-route .rv-route-header h2 {
+    font-size:var(--rv-heading);font-weight:650;
+  }
+  & :is(.rv-card h3,.rv-route-tools h3,.rv-agenda-head h3,.rv-gap-title,.rv-result-card h3) {font-size:var(--rv-section)}
+  & .rv-round-start .rv-round-cover h3 {font-size:calc(var(--rv-body-size)*1.25)}
+  & :is(.rv-clock,.rv-active-clock,.rv-chip,.rv-stat,.rv-result-proof,.rv-route-meta,.rv-check-count,.rv-title,.rv-course kbd) {
+    font-variant-numeric:tabular-nums;
+  }
+  & :is(.rv-round-overline,.rv-result-kind,.rv-keys,.rv-check-count,.rv-stage-pill,.rv-stages,.rv-clock-name,.rv-active-clock,.rv-fw-muted,.rv-fw-foot) {
+    font-size:var(--rv-caption);letter-spacing:normal;line-height:1.5;
+  }
+  & :is(.rv-muted,.rv-round-meta,.rv-agenda-note,.rv-cinfo,.rv-result-proof,.rv-ask-tip,.rv-result-return,.rv-check-more>summary,.rv-draft-list>summary) {
+    font-size:var(--rv-label);line-height:1.58;
+  }
+  & .rv-body :is(.rv-md,.rv-study-answer,.rv-probe-answer,.rv-check-rule,.rv-draft-text,.rv-mine,.rv-note,.rv-next-point) {
+    font-size:var(--rv-body-size);line-height:var(--rv-leading);overflow-wrap:anywhere;
+  }
+  & .rv-body :is(.rv-q,.rv-scloze-card .rv-scloze-prompt),&.rv-mini .rv-body .rv-q,
+  & .rv-round-start .rv-quick-question,& .rv-review-prompt {
+    font-size:var(--rv-reading);line-height:var(--rv-leading);font-weight:400;
+    letter-spacing:normal;text-wrap:pretty;max-inline-size:40em;overflow-wrap:anywhere;
+  }
+  & :is(.rv-md,.rv-check-rule,.rv-study-answer,.rv-probe-answer) p {
+    margin-block:0;line-height:inherit;font-size:inherit;
+  }
+  & :is(.rv-md,.rv-check-rule,.rv-study-answer,.rv-probe-answer) p+p {margin-block-start:.72em}
+  & .rv-body :is(.rv-md,.rv-study-answer) li+li {margin-block-start:.36em}
+  & :is(.rv-body,.rv-card) textarea.rv-answer {
+    font:400 var(--rv-reading)/var(--rv-leading) var(--rv-ui);letter-spacing:normal;
+    padding:.8em 1em;caret-color:var(--rv-focus);
+  }
+  & .rv-follow .rv-fw-grid :is(.rv-fw-content,textarea.rv-fw-input) {
+    font:400 var(--rv-body-size)/var(--rv-leading) var(--rv-ui);
+    letter-spacing:normal;padding:0;margin:0;tab-size:4;
+  }
+  & .rv-follow .rv-fw-grid .rv-fw-label {font-size:var(--rv-label);line-height:1.55;margin-bottom:.55em}
+  & .rv-follow .rv-fw-title {font-size:var(--rv-section)}
+  & .rv-follow .rv-fw-muted {font-size:var(--rv-caption)}
+  & .rv-follow .rv-fw-topic .rv-fw-content {font-size:var(--rv-body-size);line-height:var(--rv-leading)}
+  & :is(button,select,input,textarea,kbd) {font-family:var(--rv-ui);letter-spacing:normal}
+  & :is(.rv-clock-actions,.rv-active-clock,.rv-fw-stages,.rv-fw-actions,.rv-fw-head,.rv-actions,.rv-undo,.rv-check-marks,.rv-route-tools) button {
+    font-size:var(--rv-label);line-height:1.45;min-height:36px;max-inline-size:100%;
+    white-space:normal;overflow-wrap:anywhere;height:auto;
+  }
+  & .rv-actions button.mod-cta,& .rv-check-marks button {font-size:var(--rv-unit);min-height:42px;font-weight:600}
+  & :is(.rv-option,.rv-option-locked) .rv-opt-text {font:500 var(--rv-body-size)/1.6 var(--rv-ui);overflow-wrap:anywhere}
+  & .rv-option .rv-md {font-weight:400;line-height:1.65}
+  & .rv-cloze-ask {font-size:var(--rv-label);font-weight:500;line-height:1.6}
+  & .rv-body .rv-scloze-card .rv-slot {line-height:1.58}
+  & .rv-check-point .rv-check-rule {margin-block:10px}
+  & .rv-review-prompt {margin-block:.55em}
+  & :is(.rv-check-more,.rv-draft-list,.rv-explain,.rv-fw-topic,.rv-undo)>summary {
+    padding-block:5px;min-height:32px;cursor:pointer;
+  }
+  & :is(button,select,summary,[tabindex="0"],a):focus-visible {
+    outline:2px solid var(--rv-focus);outline-offset:3px;
+  }
+  & :is(button,select,summary,input,textarea,[tabindex="0"]) {scroll-margin-block:12px}
+  &.rv-route {
+    & .rv-round-start .rv-round-cover h3 {font-size:var(--rv-reading)}
+    & .rv-round-start .rv-quick-question {font-size:var(--rv-unit);line-height:1.6;max-inline-size:none}
+    & .rv-route-chapter .rv-phead {font-size:var(--rv-unit)}
+    & .rv-route-copy .rv-ntitle {font-size:var(--rv-label);line-height:1.45}
+    & :is(.rv-route-legend,.rv-route-meta,.rv-route-due,.rv-route-header .rv-clock-name,.rv-route-ref) {
+      font-size:var(--rv-caption);line-height:1.45;
+    }
+    & .rv-route-meta {margin-top:2px}
+    & .rv-route-number {min-width:2ch}
+    & .rv-route-copy:has(.rv-route-number) .rv-route-meta {padding-left:calc(2ch + 11px)}
+  }
+  @container rv-window (max-width:700px) {
+    --rv-leading:1.7;
+    & .rv-top {position:static}
+    & .rv-top .rv-title {overflow-wrap:anywhere}
+    & .rv-body .rv-scloze-card {padding:14px}
+    & .rv-round-start .rv-round-cover h3 {font-size:var(--rv-section)}
+    & .rv-actions {flex-wrap:wrap}
+    & .rv-fw-stages button {padding-inline:5px}
+    & .rv-top .rv-clock-actions {flex-wrap:wrap}
+  }
+  @media (pointer:coarse) {
+    & :is(.rv-actions,.rv-clock-actions,.rv-check-marks,.rv-fw-stages,.rv-route-tools) button {min-height:44px}
+  }
+  @media (prefers-reduced-motion:reduce) {
+    & :is(button,.rv-prog-in,.rv-option,.rv-node,.rv-round-start) {animation:none!important;transition:none!important;transform:none!important}
+  }
+  @media (prefers-contrast:more),(prefers-reduced-transparency:reduce) {
+    & > .rv-top {background:var(--rv-sheet);backdrop-filter:none}
+  }
+}
+.rv-view .rv-page .rv-body :is(.rv-study-answer,.rv-draft-text,.rv-md:not(.rv-q),.rv-probe-answer) {
+  max-inline-size:42em;
+}
+.rv-view .rv-page .rv-body .rv-q>p:only-child {text-wrap:balance}
+.rv-view .rv-page .rv-body .rv-scloze-prompt>p:only-child {text-wrap:pretty}
+.rv-view .rv-page .rv-follow .rv-fw-grid .rv-fw-content {max-inline-size:none}
+@container rv-window (max-width:800px) {
+  .rv-view .rv-follow .rv-fw-grid {grid-template-columns:minmax(0,1fr)}
+}
+/* 填空题也用正文阅读尺度，覆盖旧题卡的相对字号。 */
+.rv-view > .rv-page:not(.rv-mini) .rv-body .rv-scloze-card .rv-q.rv-scloze-prompt {
+  font-size:var(--rv-reading);line-height:var(--rv-leading);
+}
